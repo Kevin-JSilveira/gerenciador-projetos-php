@@ -1,0 +1,36 @@
+CREATE DATABASE gerenciador_projetos;
+
+\c gerenciador_projetos;
+
+CREATE TABLE usuarios (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    senha VARCHAR(255) NOT NULL,
+    tipo VARCHAR(20) NOT NULL DEFAULT 'User'
+);
+
+-- a senha é "123456" em hash
+INSERT INTO usuarios (nome, email, senha, tipo) 
+VALUES ('Administrador', 'admin@email.com', '$2y$12$uavLI7DeonrVFV2StFm1KOoHGklSLXhBKa//WvT4Sgana9/IOw.4a', 'Admin');
+
+
+CREATE TABLE projetos (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    descricao TEXT,
+    status VARCHAR(20) DEFAULT 'Ativo'
+);
+
+
+CREATE TABLE requisitos (
+    id SERIAL PRIMARY KEY,
+    projeto_id INT NOT NULL, -- Vínculo com o Projeto
+    tipo VARCHAR(20) NOT NULL, -- Funcional ou Não Funcional
+    titulo VARCHAR(100) NOT NULL,
+    descricao TEXT,
+    prioridade VARCHAR(20),
+    complexidade VARCHAR(20),
+    
+    CONSTRAINT fk_projeto FOREIGN KEY (projeto_id) REFERENCES projetos(id) ON DELETE CASCADE
+)
